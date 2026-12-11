@@ -510,6 +510,74 @@
           "archify-skill"
         ]
       }
+    },
+    {
+      "id": "patent-disclosure-skill",
+      "identity": {
+        "name": "patent-disclosure-skill",
+        "kind": "skill",
+        "source": {
+          "relative": "../sources/patent-disclosure-skill",
+          "env": "PATENT_DISCLOSURE_SKILL_ROOT"
+        }
+      },
+      "install": {
+        "owner": "patent-disclosure-skill",
+        "replaceable": true,
+        "targets": [
+          {
+            "root": "host",
+            "source_root": "component",
+            "source": ".",
+            "path": "skills/patent-disclosure-skill"
+          }
+        ],
+        "git": {
+          "url": "https://github.com/x380kkm/patent-disclosure-skill.git"
+        }
+      },
+      "runtime": {
+        "version": [
+          "git",
+          "rev-parse",
+          "--short",
+          "HEAD"
+        ]
+      },
+      "health": {
+        "command": [
+          "{python}",
+          "-c",
+          "from pathlib import Path; required=('SKILL.md', 'skills/patent-disclosure/SKILL.md', 'skills/patent-application/SKILL.md', 'skills/patent-search/SKILL.md'); raise SystemExit(0 if all(Path(item).is_file() for item in required) else 1)"
+        ]
+      },
+      "update": {
+        "strategy": "source-aware",
+        "policy": "automatic-capable",
+        "repository": ".",
+        "remote": "origin",
+        "branch": "main",
+        "ignored_paths": [
+          "outputs"
+        ],
+        "check": null,
+        "apply": {
+          "kind": "source-aware"
+        },
+        "activation": "next-session",
+        "timeout": 90,
+        "health_timeout": 90
+      },
+      "capabilities": [
+        "patent-disclosure",
+        "patent-application",
+        "patent-search",
+        "patent-reading"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      }
     }
   ],
   "defaults": [

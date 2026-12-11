@@ -35,6 +35,7 @@ harness-manager connection
 | cleanread, cleanaudit, 工具调用脚本与配套资源 | 随 Harness Manager 分发, 来源为 clean-vibing 的可分发内容 |
 | session-memory | 随 Harness Manager 分发, 记录用户请求并注入会话回顾, 两个宿主的 Hook 初始关闭 |
 | clean-writer-cn | 可选, 从 [独立仓库](https://github.com/x380kkm/clean-writer-cn) 获取 |
+| patent-disclosure-skill | 可选, 中国专利交底书与申请文件的撰写, 检索和解读, 从 [独立仓库](https://github.com/x380kkm/patent-disclosure-skill) 获取 (fork 自 [handsomestWei/patent-disclosure-skill](https://github.com/handsomestWei/patent-disclosure-skill)); 其中的 Python 工具需要的依赖按该仓库的 INSTALL.md 另行安装 |
 | agent-handoff | 可选, 随 Harness Manager 分发跨 Agent 交接规则, 工作树与宿主路径解析, 会话摘要脚本 |
 
 仅安装选定组件时, 在 `install` 后填写名称, 管理器同时处理其必需依赖. 例如 `harness-manager toolkit install clean-writer-cn --apply`. 各组件保持独立来源; `CODEGRAPH_ROOT`, `ARCHIFY_ROOT` 和 `CLEAN_WRITER_CN_ROOT` 可指向用户已有安装.
